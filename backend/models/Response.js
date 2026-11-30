@@ -15,7 +15,7 @@ const responseSchema = new mongoose.Schema(
     },
     model: {
       type: String,
-      default: 'qwen3:0.6b'
+      default: 'qwen2.5:7b'
     }
   },
   {

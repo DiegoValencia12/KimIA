@@ -8,7 +8,7 @@ export const getAgentConfig = () => ({
   webhookUrl:
     process.env.N8N_WEBHOOK_URL || "http://n8n:5678/webhook/KimIA/chat",
   // El modelo se envía a n8n en cada petición (ver nodo "Ollama Chat Model").
-  model: process.env.OLLAMA_MODEL || "qwen3:0.6b",
+  model: process.env.OLLAMA_MODEL || "qwen2.5:7b",
   timeoutMs: Number(process.env.N8N_TIMEOUT_MS) || 600000,
 });
 

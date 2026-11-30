@@ -84,7 +84,7 @@ docker compose down
 Después de iniciar los servicios, descarga el modelo utilizado por KimIA:
 
 ```bash
-docker exec KimIA-ollama ollama pull qwen3:0.6b
+docker exec KimIA-ollama ollama pull qwen2.5:7b
 ```
 
 Para cambiar de modelo, edita `OLLAMA_MODEL` en el `.env`, descarga el nuevo modelo con `ollama pull <modelo>` y ejecuta `docker compose up -d backend`. El backend envía el modelo al agente de n8n en cada petición, así que no hay que cambiarlo en n8n.
