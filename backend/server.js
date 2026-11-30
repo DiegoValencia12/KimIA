@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 
 import app from "./app.js";
 import { connectDB } from "./config/db.js";
-import { getOllamaConfig, useN8nAgent } from "./config/ollama.js";
+import { getAgentConfig } from "./config/agent.js";
 
 const PORT = process.env.PORT || 3000;
 
@@ -42,13 +42,12 @@ const startServer = async () => {
     await connectDB();
     await removeLegacyIndexes();
 
-    const { model } = getOllamaConfig();
-    const mode = useN8nAgent() ? "agente n8n" : "modelo directo (Ollama)";
+    const { model } = getAgentConfig();
 
     app.listen(PORT, () => {
       console.log(`KimIA API ejecutándose en el puerto ${PORT}`);
       console.log(`Modelo configurado: ${model}`);
-      console.log(`Modo: ${mode}`);
+      console.log("Agente: n8n");
     });
   } catch (error) {
     console.error("No se pudo iniciar KimIA:", error.message);

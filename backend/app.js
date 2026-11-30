@@ -3,7 +3,7 @@ import path from "path";
 import chatsRoutes from "./routes/chats.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import { scrapeUrl } from "./controllers/tools.controller.js";
-import { getOllamaConfig, useN8nAgent } from "./config/ollama.js";
+import { getAgentConfig } from "./config/agent.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
@@ -44,14 +44,13 @@ app.use(
 );
 
 app.get("/api/health", (req, res) => {
-  const { model } = getOllamaConfig();
-  const n8nMode = useN8nAgent();
+  const { model } = getAgentConfig();
 
   return res.status(200).json({
     status: "ok",
     app: "KimIA",
     model,
-    mode: n8nMode ? "agente n8n" : "modelo directo",
+    mode: "agente n8n",
   });
 });
 

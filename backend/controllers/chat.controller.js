@@ -1,11 +1,8 @@
 import Chat from "../models/Chat.js";
 import Message from "../models/Message.js";
 import Response from "../models/Response.js";
-import Research from "../models/Research.js";
-import ResearchDocument from "../models/ResearchDocument.js";
 import path from "path";
-import { runAgent } from "../agent/agent-research.js";
-import { useN8nAgent } from "../config/ollama.js";
+import { generateN8nResponse } from "../services/n8n.service.js";
 
 export const createChat = async (req, res, next) => {
   try {
@@ -124,85 +121,26 @@ export const sendMessage = async (req, res, next) => {
       console.log(`💬 Mensaje de texto normal (${content.length} chars)`);
     }
 
-    const agentInput =
-      content ||
-      (attachment
-        ? `El usuario adjuntó un PDF llamado "${attachment.name}".`
-        : "");
+    let result;
 
-    const n8nMode = useN8nAgent();
-    let assistantContent = "";
-    let metadata = { title: "", url: "" };
-    let modelUsed = "";
-
-    if (n8nMode) {
-      try {
-        const n8nUrl =
-          process.env.N8N_URL ||
-          process.env.N8N_WEBHOOK_URL ||
-          "http://n8n:5678/webhook/KimIA/chat";
-
-        const webhookUrl = n8nUrl.includes("/webhook/")
-          ? n8nUrl
-          : `${n8nUrl.replace(/\/$/, "")}/webhook/KimIA/chat`;
-
-        const response = await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message: content,
-            sessionId: chat._id.toString(),
-            model: "qwen2.5:7b",
-            attachment,
-          }),
-          signal: AbortSignal.timeout(600000),
-        });
-
-        if (!response.ok) throw new Error(`n8n HTTP ${response.status}`);
-        const data = await response.json();
-        assistantContent = data.response;
-        modelUsed = "n8n";
-      } catch (error) {
-        console.error("Error al ejecutar el agente n8n:", error);
-        return res.status(502).json({
-          error: "No se pudo obtener una respuesta del agente n8n",
-          details: error.message,
-        });
-      }
-    } else {
-      try {
-        const result = await runAgent(agentInput);
-
-        if (result.documentCount > 0) {
-          const lastDoc = await ResearchDocument.findOne({
-            researchId: result.researchId,
-          }).sort({ createdAt: -1 });
-          if (lastDoc) {
-            assistantContent = lastDoc.content;
-            metadata = { title: lastDoc.title, url: lastDoc.url };
-          }
-        }
-
-        if (!assistantContent) {
-          const research = await Research.findOne({
-            researchId: result.researchId,
-          });
-          if (research) {
-            assistantContent = research.agentNotes;
-          } else {
-            assistantContent =
-              "No se pudo extraer información de la solicitud.";
-          }
-        }
-        modelUsed = "agente-scraper";
-      } catch (error) {
-        console.error("Error al ejecutar el agente Node.js:", error);
-        return res.status(502).json({
-          error: "No se pudo obtener una respuesta del agente Node.js",
-          details: error.message,
-        });
-      }
+    try {
+      result = await generateN8nResponse({
+        chatId: chat._id,
+        message:
+          content ||
+          `El usuario adjuntó un PDF llamado "${attachment.name}".`,
+        attachment,
+      });
+    } catch (error) {
+      console.error("Error al ejecutar el agente n8n:", error);
+      return res.status(502).json({
+        error: "No se pudo obtener una respuesta del agente n8n",
+        details: error.message,
+      });
     }
+
+    const assistantContent = result.content;
+    const modelUsed = "n8n";
 
     const userMessage = await Message.create({
       chatId: chat._id,
@@ -214,7 +152,7 @@ export const sendMessage = async (req, res, next) => {
     const assistantMessage = await Message.create({
       chatId: chat._id,
       role: "assistant",
-      content: assistantContent || "No se recibió respuesta del agente.",
+      content: assistantContent,
     });
 
     await Response.create({
@@ -236,7 +174,6 @@ export const sendMessage = async (req, res, next) => {
         messageId: assistantMessage._id,
         content: assistantContent,
         model: modelUsed,
-        metadata,
       },
     });
   } catch (error) {

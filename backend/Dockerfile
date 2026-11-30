@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/playwright:v1.65.0-jammy
+FROM node:22-slim
 
 WORKDIR /app
 
@@ -19,7 +19,5 @@ ENV PATH="/opt/trafilatura/bin:$PATH"
 COPY . .
 
 EXPOSE 3000
-
-RUN /opt/trafilatura/bin/pip install --no-cache-dir webless
 
 CMD ["npm", "run", "dev"]

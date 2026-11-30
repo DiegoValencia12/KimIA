@@ -87,19 +87,26 @@ Después de iniciar los servicios, descarga el modelo utilizado por KimIA:
 docker exec KimIA-ollama ollama pull qwen3:0.6b
 ```
 
-Para cambiar de modelo, edita `OLLAMA_MODEL` en el `.env`, descarga el nuevo modelo con `ollama pull <modelo>` y ejecuta `docker compose up -d backend`. El modelo se envía también al agente de n8n, así que no hay que cambiarlo en n8n.
+Para cambiar de modelo, edita `OLLAMA_MODEL` en el `.env`, descarga el nuevo modelo con `ollama pull <modelo>` y ejecuta `docker compose up -d backend`. El backend envía el modelo al agente de n8n en cada petición, así que no hay que cambiarlo en n8n.
 
 ---
 
-## 3.1 Agente de n8n (opcional)
+## 3.1 Agente de n8n
 
-Por defecto el backend llama directo a Ollama (`USE_N8N_AGENT=false` en `.env`). Para usar el agente de n8n:
+KimIA usa un único agente: el flujo `KimIA` de n8n. El backend recibe el mensaje del chat, lo envía al webhook de n8n (`N8N_WEBHOOK_URL`) y guarda la respuesta. La memoria de la conversación la gestiona n8n con el `sessionId` (el id del chat).
+
+Flujos en `n8n/workflows/`:
+
+* **KimIA**: el agente (Webhook → AI Agent con Ollama, memoria y cliente MCP → Respond to Webhook).
+* **Tools**: servidor MCP con las herramientas del agente: `Scraper Tool` (llama a `POST /api/tools/scrape` del backend) y `Bing Search`.
+* **Bing Search**: sub-flujo de búsqueda usado por `Tools`.
+
+Configuración inicial (una sola vez):
 
 1. Abre [http://localhost:5678](http://localhost:5678) y crea la cuenta de propietario (es local, sirve cualquier correo).
-2. El flujo `KimIA` se importa solo desde `n8n/workflows/KimIA.json`. Ábrelo.
+2. Importa los tres flujos de `n8n/workflows/` (Workflows → Import from file). En `Tools`, comprueba que el nodo `Call 'Bing Search'` apunte al flujo `Bing Search` importado.
 3. En el nodo **Ollama Chat Model** crea la credencial con URL `http://ollama:11434`.
-4. Activa el flujo con el interruptor **Active**.
-5. En `.env` pon `USE_N8N_AGENT=true` y ejecuta `docker compose up -d backend`.
+4. Activa `Tools` y `KimIA` con el interruptor **Active**.
 
 Las credenciales y la cuenta de n8n no viajan en Git; cada instalación las crea una vez.
 

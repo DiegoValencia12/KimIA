@@ -1,4 +1,4 @@
-import { scrapePage } from "../agent/agent-scraper.js";
+import { scrapePage } from "../tools/scraper.js";
 
 export const scrapeUrl = async (req, res, next) => {
   try {
