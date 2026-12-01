@@ -8,10 +8,10 @@
       "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
       "typeVersion": 2.1,
       "position": [
-        0,
-        0
+        512,
+        -16
       ],
-      "id": "f44dfa99-1688-428d-9472-1f8bc6b71714",
+      "id": "9ed35517-f965-46dc-bcc5-22fb4cc6cba8",
       "name": "MCP Server Trigger",
       "webhookId": "87e93843-0994-4869-853d-3a824d20aa06"
     },
@@ -28,27 +28,27 @@
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.2,
       "position": [
-        272,
-        192
+        784,
+        176
       ],
-      "id": "36c9a9bd-14ee-48aa-9bef-6604169ebf20",
+      "id": "82ab47f2-1787-4901-a3d3-8c4c6c02bdc3",
       "name": "Scraper Tool"
     },
     {
       "parameters": {
-        "description": "Busca información actualizada en internet usando Bing y devuelve títulos y URLs.",
+        "description": "Usar este nodo cuando el agente tenga que buscar algo en internet.",
         "workflowId": {
           "__rl": true,
-          "value": "e88gJleDiIMxW4B2",
+          "value": "iWMP447s8QTnYnAR",
           "mode": "list",
-          "cachedResultUrl": "/workflow/e88gJleDiIMxW4B2",
-          "cachedResultName": "Bing Search"
+          "cachedResultUrl": "/workflow/iWMP447s8QTnYnAR",
+          "cachedResultName": "Searcher Tool"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
             "action": "search",
-            "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('query', `={{ $fromAI('query', 'Términos o palabras clave a buscar en internet', 'string') }}`, 'string') }}"
+            "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('query', ``, 'string') }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -80,11 +80,11 @@
       "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
       "typeVersion": 2.2,
       "position": [
-        96,
-        192
+        608,
+        176
       ],
-      "id": "55ad816e-b5fe-4442-9c44-11d201318c51",
-      "name": "Call 'Bing Search'"
+      "id": "88c11175-6a25-4a14-9d80-b8606b290e35",
+      "name": "Call 'Searcher Tool'"
     }
   ],
   "pinData": {},
@@ -100,7 +100,7 @@
         ]
       ]
     },
-    "Call 'Bing Search'": {
+    "Call 'Searcher Tool'": {
       "ai_tool": [
         [
           {
@@ -117,11 +117,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "02fae997-3936-440d-81b1-2bd36c1fc584",
+  "versionId": "4127c6c7-3f00-4728-a649-790f79e34aa9",
   "meta": {
-    "instanceId": "492645d6dfd13ed8b1800e02fe587ce4c4d224fed3d103ba03a3db6f5c226abf"
+    "instanceId": "f5d46a6517c7d5c723571815d1b00ed8a83877aef7eb80554fe420cd8ce731a0"
   },
   "nodeGroups": [],
-  "id": "PUPBCTJr9rHw2yRt",
+  "id": "On9UrVCdyCSZPwx8",
   "tags": []
 }
