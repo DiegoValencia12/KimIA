@@ -13,16 +13,6 @@ services:
     networks:
       - kimia-network
 
-  redis:
-    image: redis:7-alpine
-    container_name: KimIA-redis
-    restart: unless-stopped
-    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
-    volumes:
-      - redis_data:/data
-    networks:
-      - kimia-network
-
   backend:
     build:
       context: ./backend
@@ -95,7 +85,6 @@ services:
       - n8n_data:/home/node/.n8n
     depends_on:
       - ollama
-      - redis
     networks:
       - kimia-network
 
