@@ -8,10 +8,10 @@
       "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
       "typeVersion": 2.1,
       "position": [
-        512,
-        -16
+        0,
+        0
       ],
-      "id": "9ed35517-f965-46dc-bcc5-22fb4cc6cba8",
+      "id": "a970e386-2624-483d-92f5-932a4b500dc5",
       "name": "MCP Server Trigger",
       "webhookId": "87e93843-0994-4869-853d-3a824d20aa06"
     },
@@ -28,63 +28,36 @@
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.2,
       "position": [
-        784,
-        176
+        272,
+        192
       ],
-      "id": "82ab47f2-1787-4901-a3d3-8c4c6c02bdc3",
+      "id": "0e39d6b0-4541-4260-bbf5-76019fa577cf",
       "name": "Scraper Tool"
     },
     {
       "parameters": {
-        "description": "Usar este nodo cuando el agente tenga que buscar algo en internet.",
-        "workflowId": {
-          "__rl": true,
-          "value": "iWMP447s8QTnYnAR",
-          "mode": "list",
-          "cachedResultUrl": "/workflow/iWMP447s8QTnYnAR",
-          "cachedResultName": "Searcher Tool"
-        },
-        "workflowInputs": {
-          "mappingMode": "defineBelow",
-          "value": {
-            "action": "search",
-            "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('query', ``, 'string') }}"
-          },
-          "matchingColumns": [],
-          "schema": [
-            {
-              "id": "action",
-              "displayName": "action",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
-            },
-            {
-              "id": "query",
-              "displayName": "query",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "canBeUsedToMatch": true,
-              "type": "string",
-              "removed": false
-            }
-          ],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": false
-        }
+        "endpointUrl": "https://mcp.tavily.com/mcp/",
+        "authentication": "headerAuth",
+        "include": "selected",
+        "includeTools": [
+          "tavily_search"
+        ],
+        "options": {}
       },
-      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
-      "typeVersion": 2.2,
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
       "position": [
-        608,
-        176
+        0,
+        192
       ],
-      "id": "88c11175-6a25-4a14-9d80-b8606b290e35",
-      "name": "Call 'Searcher Tool'"
+      "id": "31258d28-31e8-43b7-a6db-d8c32d136084",
+      "name": "Searcher Tool",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "1kdJ6EaXp8lxvohB",
+          "name": "Header Auth account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -100,7 +73,7 @@
         ]
       ]
     },
-    "Call 'Searcher Tool'": {
+    "Searcher Tool": {
       "ai_tool": [
         [
           {
@@ -117,11 +90,12 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "4127c6c7-3f00-4728-a649-790f79e34aa9",
+  "versionId": "1de13169-d4ee-40fb-94bf-5e60af888cbc",
   "meta": {
-    "instanceId": "f5d46a6517c7d5c723571815d1b00ed8a83877aef7eb80554fe420cd8ce731a0"
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ced20afbcff3575353eae6f54a29814ac71bf118f345de7bc42e3b7c8e74a8f2"
   },
   "nodeGroups": [],
-  "id": "On9UrVCdyCSZPwx8",
+  "id": "s87BICzQPtzgkKH6",
   "tags": []
 }
