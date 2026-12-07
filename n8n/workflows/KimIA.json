@@ -7,54 +7,39 @@
         "text": "=={{ ($json.body.message || 'El usuario adjuntó un PDF sin escribir ningún mensaje.') + ($json.body.attachment ? '\\n\\n[Adjunto PDF: attachment:' + $json.body.attachment.id + ', nombre: ' + $json.body.attachment.name + ']' : '') }}",
         "options": {
           "systemMessage": "Eres un asistente de investigación. Para tener acceso a tus herramientas usas el mcp client conectado en Tools que te conecta al mcp server trigger del workflow Tools con las herramientas. Si el usuario te pide buscar algo en internet, usa la herramienta 'Searcher Tool'. Si te da una URL, te pide analizar una página, o extraer información usa la herramienta 'Scraper Tool'. Si solo saluda, responde amablemente sin usar herramientas.",
-          "maxIterations": 3
+          "maxIterations": 5
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        240,
+        416,
         0
       ],
-      "id": "e027dbce-2565-4d93-bacd-0d30ba575688",
+      "id": "c80102f8-b759-4589-b770-cb600ea354e9",
       "name": "AI Agent"
     },
     {
       "parameters": {
         "model": "={{ $('Webhook').first().json.body.model || 'qwen2.5:7b' }}",
         "options": {
-          "numCtx": 8192,
-          "numPredict": 256
+          "numCtx": 8192
         }
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
       "typeVersion": 1,
       "position": [
-        240,
+        416,
         224
       ],
-      "id": "9130df15-53dc-4deb-81bf-71f18a79229e",
+      "id": "a625c3b7-7a19-44ef-aca0-1429f9e099ad",
       "name": "Ollama Chat Model",
       "credentials": {
         "ollamaApi": {
-          "id": "k5Ej0ZVpsb8Yvlfv",
+          "id": "OfwGV1CNFnuN80vi",
           "name": "Ollama account"
         }
       }
-    },
-    {
-      "parameters": {
-        "sessionIdType": "customKey",
-        "sessionKey": "={{ $('Webhook').first().json.body.sessionId || 'default' }}"
-      },
-      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.4,
-      "position": [
-        336,
-        384
-      ],
-      "id": "5c920d8c-92ac-4294-a009-f4f5bc53fa26",
-      "name": "Simple Memory"
     },
     {
       "parameters": {
@@ -66,41 +51,94 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
       "position": [
-        0,
+        -16,
         0
       ],
-      "id": "b75b4e29-3e3b-442d-b2d4-82ade826fea7",
+      "id": "3a4cabe6-dd43-4821-9b43-fce93f9f28ea",
       "name": "Webhook",
       "webhookId": "95062f5c-397e-4da9-9f8a-82f5ee6d8ae0"
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"response\": $json.output || $json.content || $json.text || \"Sin respuesta\" } }}",
+        "responseBody": "={{ JSON.stringify({ response: $json.output || $json.text || 'Sin respuesta' }) }}",
         "options": {}
       },
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        608,
+        736,
         0
       ],
-      "id": "dadcba75-958c-4e4a-b452-9bd416f8b611",
+      "id": "5d7b207c-f799-4529-8cca-8dd834ab56bd",
       "name": "Respond to Webhook"
     },
     {
       "parameters": {
-        "endpointUrl": "http://n8n:5678/mcp/Tools",
+        "endpointUrl": "http://KimIA-n8n:5678/mcp/Tools",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
       "typeVersion": 1.4,
       "position": [
-        384,
+        560,
         240
       ],
-      "id": "3cfc0fd2-1455-4adf-bfc1-7267e6701af1",
+      "id": "af77db2d-73b5-4e11-917a-903f92b4379a",
       "name": "MCP Client"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Set Session').item.json.sessionId }}",
+        "collectionName": "chat_history",
+        "databaseName": "kimia",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryMongoDbChat",
+      "typeVersion": 1.1,
+      "position": [
+        512,
+        368
+      ],
+      "id": "2c1f5746-4c37-4067-9071-3b478d455dab",
+      "name": "MongoDB Chat Memory",
+      "credentials": {
+        "mongoDb": {
+          "id": "Hp84lfYvIyzXw4xr",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d44f8148-0508-4ad9-adad-5e5c123c34d1",
+              "name": "sessionId",
+              "value": "={{ $json.body.sessionId || $json.body.userId || 'anon-default' }}",
+              "type": "string"
+            },
+            {
+              "id": "586cd7b6-c64f-4fa7-9a3b-7b638f7da2c6",
+              "name": "message",
+              "value": "={{ $json.body.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d15e11e7-4e09-4c4b-bf3b-d73b575e42d1",
+      "name": "Set Session"
     }
   ],
   "pinData": {},
@@ -109,7 +147,7 @@
       "main": [
         [
           {
-            "node": "AI Agent",
+            "node": "Set Session",
             "type": "main",
             "index": 0
           }
@@ -122,17 +160,6 @@
           {
             "node": "AI Agent",
             "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Simple Memory": {
-      "ai_memory": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "ai_memory",
             "index": 0
           }
         ]
@@ -159,6 +186,28 @@
           }
         ]
       ]
+    },
+    "MongoDB Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Session": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -166,12 +215,12 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "b961d71d-a9ff-46df-bc8f-fcc33f5d45a1",
+  "versionId": "0fc796d6-abf8-4c88-87cb-dc71ebb6e506",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "ced20afbcff3575353eae6f54a29814ac71bf118f345de7bc42e3b7c8e74a8f2"
+    "instanceId": "9f48b0786d49d8c2ad03b7e23992157cce0e9629b8b71fc023a90a1a2333d664"
   },
   "nodeGroups": [],
-  "id": "RrUzfXLc59vAmiQ7",
+  "id": "KI9xq0AbzNWVBWK9",
   "tags": []
 }

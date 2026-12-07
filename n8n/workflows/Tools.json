@@ -11,7 +11,7 @@
         0,
         0
       ],
-      "id": "a970e386-2624-483d-92f5-932a4b500dc5",
+      "id": "d824f20d-fc5b-4dc3-80f1-7396cddbc464",
       "name": "MCP Server Trigger",
       "webhookId": "87e93843-0994-4869-853d-3a824d20aa06"
     },
@@ -31,7 +31,7 @@
         272,
         192
       ],
-      "id": "0e39d6b0-4541-4260-bbf5-76019fa577cf",
+      "id": "7ed00f1d-94e2-488e-a199-72fe009e2484",
       "name": "Scraper Tool"
     },
     {
@@ -50,11 +50,11 @@
         0,
         192
       ],
-      "id": "31258d28-31e8-43b7-a6db-d8c32d136084",
+      "id": "c0412ac9-73eb-4ad0-bde6-8e5258d839c4",
       "name": "Searcher Tool",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "1kdJ6EaXp8lxvohB",
+          "id": "0vSalWR8PrIL7ZeF",
           "name": "Header Auth account"
         }
       }
@@ -90,12 +90,12 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "1de13169-d4ee-40fb-94bf-5e60af888cbc",
+  "versionId": "05496ccf-2d31-4cc6-b249-76e4fc79d58f",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "ced20afbcff3575353eae6f54a29814ac71bf118f345de7bc42e3b7c8e74a8f2"
+    "instanceId": "9f48b0786d49d8c2ad03b7e23992157cce0e9629b8b71fc023a90a1a2333d664"
   },
   "nodeGroups": [],
-  "id": "s87BICzQPtzgkKH6",
+  "id": "NtNnSXIrxQbAERr1",
   "tags": []
 }
