@@ -11,28 +11,9 @@
         0,
         0
       ],
-      "id": "d824f20d-fc5b-4dc3-80f1-7396cddbc464",
+      "id": "2912aa39-225c-4cd4-b33a-95dedb4f7c39",
       "name": "MCP Server Trigger",
       "webhookId": "87e93843-0994-4869-853d-3a824d20aa06"
-    },
-    {
-      "parameters": {
-        "toolDescription": "Descarga una página web y extrae su texto principal.",
-        "method": "POST",
-        "url": "http://backend:3000/api/tools/scrape",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={\n  \"url\": \"{{ $fromAI('url', 'La URL exacta de la página a scrapear') }}\"\n}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.httpRequestTool",
-      "typeVersion": 4.2,
-      "position": [
-        272,
-        192
-      ],
-      "id": "7ed00f1d-94e2-488e-a199-72fe009e2484",
-      "name": "Scraper Tool"
     },
     {
       "parameters": {
@@ -50,11 +31,55 @@
         0,
         192
       ],
-      "id": "c0412ac9-73eb-4ad0-bde6-8e5258d839c4",
+      "id": "30064de4-f4a3-4e0b-acac-f4f09c797313",
       "name": "Searcher Tool",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "0vSalWR8PrIL7ZeF",
+          "id": "zwZLfsiP6nrEP9iR",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Descarga una página web y extrae su texto principal.",
+        "method": "POST",
+        "url": "http://backend:3000/api/tools/scrape",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"url\": \"{{ $fromAI('url', 'La URL exacta de la página a scrapear') }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        192
+      ],
+      "id": "0e8824b0-3a2a-4680-a010-fc240e8a5275",
+      "name": "Scraper Tool2"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://mcp.tavily.com/mcp/",
+        "authentication": "headerAuth",
+        "include": "selected",
+        "includeTools": [
+          "tavily_extract"
+        ],
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        272,
+        192
+      ],
+      "id": "e47ddd99-d230-4e10-aee7-ca2b0a7ab426",
+      "name": "Scraper Tool",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "zwZLfsiP6nrEP9iR",
           "name": "Header Auth account"
         }
       }
@@ -62,17 +87,6 @@
   ],
   "pinData": {},
   "connections": {
-    "Scraper Tool": {
-      "ai_tool": [
-        [
-          {
-            "node": "MCP Server Trigger",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Searcher Tool": {
       "ai_tool": [
         [
@@ -83,19 +97,35 @@
           }
         ]
       ]
+    },
+    "Scraper Tool2": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Scraper Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "05496ccf-2d31-4cc6-b249-76e4fc79d58f",
+  "versionId": "511f0148-db59-4a4a-b076-0d2adbf2f8c5",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "9f48b0786d49d8c2ad03b7e23992157cce0e9629b8b71fc023a90a1a2333d664"
+    "instanceId": "6ed7e5a26b80c2012b003fa2fa5913c3cf479b85b6d095dea1aee0145513e50c"
   },
   "nodeGroups": [],
-  "id": "NtNnSXIrxQbAERr1",
+  "id": "mFATMxralaA5sD2E",
   "tags": []
 }
