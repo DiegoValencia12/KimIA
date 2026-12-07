@@ -94,7 +94,7 @@ volumes:
   ollama_data:
     name: kimia_ollama
   n8n_data:
-  redis_data:
+
 
 networks:
   kimia-network:
