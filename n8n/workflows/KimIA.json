@@ -4,39 +4,37 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=={{ ($json.body.message || 'El usuario adjuntó un PDF sin escribir ningún mensaje.') + ($json.body.attachment ? '\\n\\n[Adjunto PDF: attachment:' + $json.body.attachment.id + ', nombre: ' + $json.body.attachment.name + ']' : '') }}",
+        "text": "=={{ ($json.message || 'El usuario adjuntó un PDF sin escribir ningún mensaje.') + ($json.attachment ? '\\n\\n[Adjunto PDF: attachment:' + $json.attachment.id + ', nombre: ' + $json.attachment.name + ']' : '') }}",
         "options": {
-          "systemMessage": "Eres un asistente de investigación. Para tener acceso a tus herramientas usas el mcp client conectado en Tools que te conecta al mcp server trigger del workflow Tools con las herramientas. Si el usuario te pide buscar algo en internet, usa la herramienta 'Searcher Tool'. Si te da una URL, te pide analizar una página, o extraer información usa la herramienta 'Scraper Tool'. Si solo saluda, responde amablemente sin usar herramientas.",
+          "systemMessage": "Eres un asistente de investigación.\nPara tener acceso a tus herramientas usas el mcp client conectado en Tools que te conecta al mcp server trigger del workflow Tools con las herramientas.\nSi el usuario te pide buscar algo en internet, usa la herramienta 'Searcher Tool'. Si te da una URL, te pide analizar una página, o extraer información usa la herramienta 'Scraper Tool'. Si solo saluda, responde amablemente sin usar herramientas.\nSiempre responde en español sin importar el idioma de la fuente.",
           "maxIterations": 5
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        416,
+        432,
         0
       ],
-      "id": "c80102f8-b759-4589-b770-cb600ea354e9",
+      "id": "82d47a36-ff68-49de-abcd-7f7d8897b5ae",
       "name": "AI Agent"
     },
     {
       "parameters": {
-        "model": "={{ $('Webhook').first().json.body.model || 'qwen2.5:7b' }}",
-        "options": {
-          "numCtx": 8192
-        }
+        "model": "={{ $('Set Session').first().json.model || 'qwen2.5:7b' }}",
+        "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
       "typeVersion": 1,
       "position": [
-        416,
+        432,
         224
       ],
-      "id": "a625c3b7-7a19-44ef-aca0-1429f9e099ad",
+      "id": "689a8a48-084d-4563-9e2f-4348f55a88fe",
       "name": "Ollama Chat Model",
       "credentials": {
         "ollamaApi": {
-          "id": "OfwGV1CNFnuN80vi",
+          "id": "5gILjb9FtcX3I3GB",
           "name": "Ollama account"
         }
       }
@@ -51,10 +49,10 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
       "position": [
-        -16,
+        0,
         0
       ],
-      "id": "3a4cabe6-dd43-4821-9b43-fce93f9f28ea",
+      "id": "2a593024-40a9-4398-89b3-19755af687a9",
       "name": "Webhook",
       "webhookId": "95062f5c-397e-4da9-9f8a-82f5ee6d8ae0"
     },
@@ -67,10 +65,10 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        736,
+        752,
         0
       ],
-      "id": "5d7b207c-f799-4529-8cca-8dd834ab56bd",
+      "id": "b26ff333-b546-4879-ba27-92f6c19e57af",
       "name": "Respond to Webhook"
     },
     {
@@ -81,10 +79,10 @@
       "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
       "typeVersion": 1.4,
       "position": [
-        560,
+        576,
         240
       ],
-      "id": "af77db2d-73b5-4e11-917a-903f92b4379a",
+      "id": "3f607cfc-723e-4c1e-914e-64af6975f3c2",
       "name": "MCP Client"
     },
     {
@@ -98,14 +96,14 @@
       "type": "@n8n/n8n-nodes-langchain.memoryMongoDbChat",
       "typeVersion": 1.1,
       "position": [
-        512,
+        528,
         368
       ],
-      "id": "2c1f5746-4c37-4067-9071-3b478d455dab",
+      "id": "671daded-bb70-4337-86dd-51d248049ca6",
       "name": "MongoDB Chat Memory",
       "credentials": {
         "mongoDb": {
-          "id": "Hp84lfYvIyzXw4xr",
+          "id": "jzHkE4tP2PdQWpsu",
           "name": "MongoDB account"
         }
       }
@@ -125,19 +123,30 @@
               "name": "message",
               "value": "={{ $json.body.message }}",
               "type": "string"
+            },
+            {
+              "id": "5e4dab18-3522-431d-acf9-bf68cd6f1f58",
+              "name": "model",
+              "value": "={{ $json.body.model }}",
+              "type": "string"
+            },
+            {
+              "id": "b3cf62b6-add6-4969-9686-e9bed4faec07",
+              "name": "attachment",
+              "value": "={{ $json.body.attachment }}",
+              "type": "string"
             }
           ]
         },
-        "includeOtherFields": true,
         "options": {}
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        208,
+        224,
         0
       ],
-      "id": "d15e11e7-4e09-4c4b-bf3b-d73b575e42d1",
+      "id": "416649e2-5e44-4bc6-be07-099ac527b277",
       "name": "Set Session"
     }
   ],
@@ -215,12 +224,12 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "0fc796d6-abf8-4c88-87cb-dc71ebb6e506",
+  "versionId": "527169a1-849a-4c4a-a2a7-0522b70cc557",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "9f48b0786d49d8c2ad03b7e23992157cce0e9629b8b71fc023a90a1a2333d664"
+    "instanceId": "21dce61e5eca7cf441c53ea18a449c58805039c4466c26fd800d07887b8ee9aa"
   },
   "nodeGroups": [],
-  "id": "KI9xq0AbzNWVBWK9",
+  "id": "sFY6adNrolYstJee",
   "tags": []
 }
