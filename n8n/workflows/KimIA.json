@@ -3,24 +3,6 @@
   "nodes": [
     {
       "parameters": {
-        "promptType": "define",
-        "text": "=={{ ($json.message || 'El usuario adjuntó un PDF sin escribir ningún mensaje.') + ($json.attachment ? '\\n\\n[Adjunto PDF: attachment:' + $json.attachment.id + ', nombre: ' + $json.attachment.name + ']' : '') }}",
-        "options": {
-          "systemMessage": "Eres un asistente de investigación.\nPara tener acceso a tus herramientas usas el mcp client conectado en Tools que te conecta al mcp server trigger del workflow Tools con las herramientas.\nSi el usuario te pide buscar algo en internet, usa la herramienta 'Searcher Tool'. Si te da una URL, te pide analizar una página, o extraer información usa la herramienta 'Scraper Tool'. Si solo saluda, responde amablemente sin usar herramientas.\nSiempre responde en español sin importar el idioma de la fuente.",
-          "maxIterations": 5
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [
-        432,
-        0
-      ],
-      "id": "e433bf83-fbf5-4f9b-a19c-234621cd3087",
-      "name": "AI Agent"
-    },
-    {
-      "parameters": {
         "model": "={{ $('Set Session').first().json.model || 'qwen2.5:7b' }}",
         "options": {}
       },
@@ -70,20 +52,6 @@
       ],
       "id": "237ba591-21c1-4a77-a30e-dd15939b44e3",
       "name": "Respond to Webhook"
-    },
-    {
-      "parameters": {
-        "endpointUrl": "http://KimIA-n8n:5678/mcp/Tools",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
-      "typeVersion": 1.4,
-      "position": [
-        576,
-        240
-      ],
-      "id": "fc1663e2-2fa0-42b7-ab1f-b8a407b49a29",
-      "name": "MCP Client"
     },
     {
       "parameters": {
@@ -148,6 +116,38 @@
       ],
       "id": "63b02e60-ace7-4a9a-97fa-2469fb861144",
       "name": "Set Session"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://KimIA-n8n:5678/mcp/Tools",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        576,
+        240
+      ],
+      "id": "fc1663e2-2fa0-42b7-ab1f-b8a407b49a29",
+      "name": "Tools"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=={{ ($json.message || 'El usuario adjuntó un PDF sin escribir ningún mensaje.') + ($json.attachment ? '\\n\\n[Adjunto PDF: attachment:' + $json.attachment.id + ', nombre: ' + $json.attachment.name + ']' : '') }}",
+        "options": {
+          "systemMessage": "Eres un asistente de investigación.\nPara tener acceso a tus herramientas usas el mcp client conectado en Tools que te conecta al mcp server trigger del workflow Tools con las herramientas.\nSi el usuario te pide buscar algo en internet, usa la herramienta 'Searcher Tool'. Si te da una URL, te pide analizar una página, o extraer información usa la herramienta 'Scraper Tool'. Si solo saluda, responde amablemente sin usar herramientas.\nSiempre responde en español sin importar el idioma de la fuente.",
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        432,
+        0
+      ],
+      "id": "e433bf83-fbf5-4f9b-a19c-234621cd3087",
+      "name": "KimIA"
     }
   ],
   "pinData": {},
@@ -167,30 +167,8 @@
       "ai_languageModel": [
         [
           {
-            "node": "AI Agent",
+            "node": "KimIA",
             "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "AI Agent": {
-      "main": [
-        [
-          {
-            "node": "Respond to Webhook",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "MCP Client": {
-      "ai_tool": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "ai_tool",
             "index": 0
           }
         ]
@@ -200,7 +178,7 @@
       "ai_memory": [
         [
           {
-            "node": "AI Agent",
+            "node": "KimIA",
             "type": "ai_memory",
             "index": 0
           }
@@ -211,7 +189,29 @@
       "main": [
         [
           {
-            "node": "AI Agent",
+            "node": "KimIA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tools": {
+      "ai_tool": [
+        [
+          {
+            "node": "KimIA",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "KimIA": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
             "type": "main",
             "index": 0
           }
@@ -224,7 +224,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "1c540487-8137-4c71-9fbb-5fd5d7f1848f",
+  "versionId": "58dea0c9-7827-4b58-b8db-f7795cd110a5",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "92ead930a0b0370685d4959f82e14b8da6261b5ac16eba9f75b0522e27fda877"
